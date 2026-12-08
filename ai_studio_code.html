@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikael Ari Wibisono — Interactive Video Portfolio</title>
+  <meta name="description" content="Interactive video portfolio of Mikael Ari Wibisono — Professional Translator (EN–ID), English Language Educator, and Research Specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#video-showcase" class="brand">
+        <span class="brand-dot"></span>
+        <span>MIKAEL<span class="accent">.PORTFOLIO</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#video-showcase" data-i18n="nav_reel">Video Reel</a>
+        <a href="#profile" data-i18n="nav_profile">Profile</a>
+        <a href="#experience" data-i18n="nav_experience">Experience</a>
+        <a href="#specializations" data-i18n="nav_specializations">Specializations</a>
+        <a href="#gallery" data-i18n="nav_gallery">Work & Photos</a>
+        <a href="#education" data-i18n="nav_education">Education</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" title="Switch Language (EN / ID)">EN / ID</button>
+        <button class="btn-print" id="btnPrint" data-i18n="btn_print">Print CV</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE VIDEO PORTFOLIO SHOWCASE -->
+  <section class="video-hero-section" id="video-showcase">
+    <div class="container">
+      <div class="hero-top-bar">
+        <span class="live-badge">
+          <span class="pulse-ring"></span>
+          <span data-i18n="hero_badge">INTERACTIVE VIDEO TEMPLATE • CV SHOWREEL</span>
+        </span>
+        <span class="kbd-hint" data-i18n="kbd_hint">Press [Space] Play/Pause • [←/→] Change Scene</span>
+      </div>
+
+      <div class="video-player-wrapper" id="videoTemplateWrapper">
+        <!-- Procedural Motion Graphics Canvas Fallback -->
+        <canvas id="motionCanvas" aria-hidden="true"></canvas>
+
+        <!-- Optional MP4 Background Video Template -->
+        <video id="bgVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="./assets/bg-video.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Cinematic Vignette Overlay -->
+        <div class="video-vignette"></div>
+
+        <!-- Top HUD inside Video Frame -->
+        <div class="player-hud-top">
+          <div class="hud-identity">
+            <span class="hud-rec">REC ●</span>
+            <span id="hudChapterCode">SCENE 01 / 06</span>
+          </div>
+          <div class="hud-actions">
+            <button class="hud-chip" id="btnAutoAdvance" aria-pressed="true">Auto-Play: ON</button>
+            <button class="hud-chip" id="btnFullscreen" title="Fullscreen">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <!-- Main Interactive Scene Stage -->
+        <div class="reel-stage" id="reelStage">
+          <div class="reel-media-col">
+            <div class="scene-photo-frame">
+              <img id="sceneImage" src="./assets/profile.jpg" alt="Mikael Ari Wibisono Portfolio Scene" class="scene-photo" />
+              <div class="scene-photo-caption" id="scenePhotoCaption">Page 1 — Formal Portrait</div>
+            </div>
+          </div>
+
+          <div class="reel-text-col">
+            <span class="scene-kicker" id="sceneKicker">01 • INTRODUCTION</span>
+            <h1 class="scene-title" id="sceneTitle">Mikael Ari Wibisono</h1>
+            <p class="scene-subtitle" id="sceneSubtitle">
+              Professional Translator (English–Indonesian / Indonesian–English), English Language Educator, and Research Specialist based in Yogyakarta, Indonesia.
+            </p>
+
+            <div class="scene-highlights" id="sceneHighlights">
+              <!-- Populated dynamically by script.js -->
+            </div>
+
+            <div class="scene-cta-row">
+              <a href="#contact" class="btn-primary" id="scenePrimaryCta" data-i18n="cta_hire">Connect & Collaborate</a>
+              <button class="btn-secondary" id="sceneInspectBtn" data-i18n="cta_inspect">Inspect Related Section</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Video Controls Bar -->
+        <div class="reel-controls">
+          <div class="chapter-pills" id="chapterBar" role="tablist" aria-label="Video Chapters">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <div class="timeline-track" id="timelineTrack" role="slider" aria-label="Video Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <div class="control-buttons-row">
+            <div class="controls-left">
+              <button class="ctrl-btn ctrl-play" id="btnPlayPause" aria-label="Play or Pause">⏸ Pause</button>
+              <button class="ctrl-btn" id="btnPrevScene" aria-label="Previous Scene">⏮ Prev</button>
+              <button class="ctrl-btn" id="btnNextScene" aria-label="Next Scene">Next ⏭</button>
+              <span class="timecode" id="timecodeDisplay">00:00 / 01:12</span>
+            </div>
+            <div class="controls-right">
+              <span class="motto-ticker">“My friends and family are my strength, and I strive to be theirs.”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE & PERSONAL DETAILS -->
+  <section class="section" id="profile">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_profile_tag">01 / PROFILE & IDENTITY</span>
+        <h2 data-i18n="sec_profile_title">Professional Profile</h2>
+      </div>
+
+      <div class="profile-grid">
+        <aside class="profile-card">
+          <div class="portrait-wrap">
+            <img src="./assets/profile.jpg" alt="Mikael Ari Wibisono" data-fallback-title="Formal Portrait (CV Page 1)" />
+          </div>
+          <h3>Mikael Ari Wibisono</h3>
+          <p class="role-line">Professional Translator • English Language Educator • Research Specialist</p>
+
+          <ul class="particulars-list">
+            <li><span data-i18n="lbl_dob">Birth:</span> <strong>Waingapu, 2 March 1994</strong></li>
+            <li><span data-i18n="lbl_gender">Gender:</span> <strong>Male</strong></li>
+            <li><span data-i18n="lbl_location">Address:</span> <strong>Jl. Wulung No. 370/B, Condong Catur, Depok, Yogyakarta</strong></li>
+            <li><span data-i18n="lbl_phone">Phone:</span> <strong>+62 274 558325 / +62 877 398 94605</strong></li>
+            <li><span data-i18n="lbl_email">Email:</span> <strong>mikaelariw@gmail.com</strong></li>
+          </ul>
+
+          <blockquote class="motto-box">
+            <span data-i18n="lbl_motto">Professional Motto:</span>
+            “My friends and family are my strength, and I strive to be theirs.”
+          </blockquote>
+        </aside>
+
+        <div class="profile-narrative">
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-num">8+</span>
+              <span class="stat-label" data-i18n="stat_trans">Years in Translation</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">12+</span>
+              <span class="stat-label" data-i18n="stat_teach">Years English Tutoring</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">EN ↔ ID</span>
+              <span class="stat-label" data-i18n="stat_lang">Legal, Academic & Corporate</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">M.Pd.</span>
+              <span class="stat-label" data-i18n="stat_study">Ongoing Postgraduate (USD)</span>
+            </div>
+          </div>
+
+          <div class="narrative-card">
+            <p>
+              A highly motivated and adaptable language professional with an academic background in English Literature and ongoing postgraduate studies in English Language Education at Sanata Dharma University. Possessing experience in professional translation, English language teaching, journalism, and institutional communication, I have developed strong competencies in linguistic analysis, cross-cultural communication, information management, and professional writing.
+            </p>
+            <p>
+              My translation expertise encompasses English–Indonesian and Indonesian–English translation, with particular interest and experience in legal, academic, institutional, and general business documents. I am committed to delivering translations that maintain semantic accuracy, terminological consistency, contextual appropriateness, and stylistic clarity while preserving the intended meaning and communicative purpose of the source text.
+            </p>
+            <p>
+              Through my professional engagement as an Associate Translator and freelance translator, I have strengthened my ability to work with specialized terminology, interpret complex textual structures, conduct contextual and terminological research, and produce translations that comply with professional communication standards. I also value confidentiality, accuracy, attention to detail, and adherence to deadlines as essential principles of professional translation.
+            </p>
+            <p>
+              In addition to my translation background, my experience in education and journalism has equipped me with strong interpersonal, analytical, editorial, and communication skills. I am enthusiastic about collaborating with multidisciplinary teams, developing professional relationships, and continuously expanding my expertise in language services and intercultural communication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL EXPERIENCE -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-tag" data-i18n="sec_exp_tag">02 / CAREER TRAJECTORY</span>
+          <h2 data-i18n="sec_exp_title">Professional Experience</h2>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Filter Experience">
+          <button class="exp-filter-btn active" data-filter="all" data-i18n="flt_all">All</button>
+          <button class="exp-filter-btn" data-filter="translation" data-i18n="flt_trans">Translation</button>
+          <button class="exp-filter-btn" data-filter="education" data-i18n="flt_edu">Education</button>
+          <button class="exp-filter-btn" data-filter="journalism" data-i18n="flt_jour">Journalism</button>
+        </div>
+      </div>
+
+      <div class="experience-grid" id="experienceGrid">
+        <!-- Makarim & Taira -->
+        <article class="exp-card" data-category="translation">
+          <div class="exp-top">
+            <span class="exp-period">2026–Present</span>
+            <span class="exp-badge">Legal Translation</span>
+          </div>
+          <h3>Associate Translator</h3>
+          <h4>Makarim &amp; Taira | Counsellors at Law</h4>
+          <ul>
+            <li>Perform English–Indonesian and Indonesian–English translation assignments involving legal and professional documentation.</li>
+            <li>Assist in translating legal instruments, corporate documents, and other materials requiring precision in legal terminology and contextual interpretation.</li>
+            <li>Conduct terminological research and cross-reference relevant legal provisions to ensure consistency and accuracy in translated documents.</li>
+            <li>Maintain the integrity of the source text while adapting linguistic structures to meet the conventions of the target language and Indonesian legal communication.</li>
+            <li>Apply meticulous proofreading and editing practices to improve grammatical accuracy, readability, and terminological consistency.</li>
+            <li>Handle confidential legal and corporate information with professionalism and discretion.</li>
+            <li>Coordinate translation assignments while maintaining attention to deadlines, document requirements, and professional standards.</li>
+          </ul>
+        </article>
+
+        <!-- Credit Union Kalimantan -->
+        <article class="exp-card" data-category="translation">
+          <div class="exp-top">
+            <span class="exp-period">2018–Present</span>
+            <span class="exp-badge">Institutional</span>
+          </div>
+          <h3>Freelance Translator</h3>
+          <h4>Credit Union Kalimantan</h4>
+          <ul>
+            <li>Provide freelance translation services for institutional and organizational communication materials.</li>
+            <li>Translate documents between English and Indonesian while maintaining the original message, tone, and intended meaning.</li>
+            <li>Review and refine translated materials to improve linguistic accuracy, clarity, and consistency.</li>
+            <li>Conduct contextual research to identify appropriate terminology and expressions for organizational and professional communication.</li>
+          </ul>
+        </article>
+
+        <!-- Gunung Kidul Farming Communities -->
+        <article class="exp-card" data-category="education">
+          <div class="exp-top">
+            <span class="exp-period">2017–2026</span>
+            <span class="exp-badge">Community Education</span>
+          </div>
+          <h3>English Language Teacher for Farming Communities</h3>
+          <h4>Gunung Kidul, Yogyakarta</h4>
+          <ul>
+            <li>Deliver English language instruction to members of farming communities, adapting teaching materials to learners' practical needs and educational backgrounds.</li>
+            <li>Develop accessible learning activities to facilitate communicative competence and functional English proficiency.</li>
+            <li>Apply learner-centered teaching approaches to encourage participation, confidence, and practical language application.</li>
+            <li>Facilitate intercultural communication and support community-based educational development.</li>
+          </ul>
+        </article>
+
+        <!-- Private English Tutor -->
+        <article class="exp-card" data-category="education">
+          <div class="exp-top">
+            <span class="exp-period">2013–Present</span>
+            <span class="exp-badge">Instructional</span>
+          </div>
+          <h3>Private English Tutor</h3>
+          <h4>Yogyakarta &amp; Online Instruction</h4>
+          <ul>
+            <li>Provide individualized English language instruction tailored to learners' proficiency levels, academic objectives, and learning needs.</li>
+            <li>Develop instructional materials focusing on English grammar, vocabulary, reading comprehension, writing, and communication skills.</li>
+            <li>Assess learners' progress and implement appropriate instructional strategies to strengthen language proficiency.</li>
+            <li>Support learners in developing confidence and independence in English language learning.</li>
+          </ul>
+        </article>
+
+        <!-- Natas Media Group -->
+        <article class="exp-card" data-category="journalism">
+          <div class="exp-top">
+            <span class="exp-period">2012–2014</span>
+            <span class="exp-badge">Journalism</span>
+          </div>
+          <h3>Reporter</h3>
+          <h4>Natas Media Group</h4>
+          <ul>
+            <li>Conduct information gathering, interviews, and preliminary research for journalistic publications.</li>
+            <li>Prepare, organize, and develop written reports while ensuring clarity, accuracy, and relevance.</li>
+            <li>Apply editorial judgment and critical information assessment when processing information from various sources.</li>
+            <li>Strengthen professional writing, interviewing, and communication competencies.</li>
+          </ul>
+        </article>
+
+        <!-- Majalah Pelita -->
+        <article class="exp-card" data-category="journalism">
+          <div class="exp-top">
+            <span class="exp-period">2009–2011</span>
+            <span class="exp-badge">Editorial</span>
+          </div>
+          <h3>Reporter</h3>
+          <h4>Majalah Pelita</h4>
+          <ul>
+            <li>Gather information and develop written materials for publication.</li>
+            <li>Conduct interviews and organize information into coherent and reader-oriented reports.</li>
+            <li>Develop foundational competencies in research, information verification, written communication, and editorial practices.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSLATION SPECIALIZATIONS & CORE EXPERTISE -->
+  <section class="section" id="specializations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_spec_tag">03 / COMPETENCIES &amp; SKILLS</span>
+        <h2 data-i18n="sec_spec_title">Translation Specializations &amp; Core Expertise</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <span class="bento-num">01</span>
+          <h3>Bilingual Translation (EN–ID / ID–EN)</h3>
+          <ul>
+            <li>Translation of professional, institutional, academic, and general documents.</li>
+            <li>Accurate transfer of meaning, tone, register, and communicative intent.</li>
+            <li>Cultural and contextual adaptation of linguistic expressions.</li>
+            <li>Consistent grammatical structures and professional writing conventions.</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-num">02</span>
+          <h3>Legal &amp; Corporate Translation</h3>
+          <ul>
+            <li>Translation and interpretation of legal and corporate documentation.</li>
+            <li>Familiarity with legal terminology, statutory provisions, and formal legal language.</li>
+            <li>Terminological research and cross-referencing of relevant legal references.</li>
+            <li>Precision, confidentiality, and compliance with target-language legal conventions.</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-num">03</span>
+          <h3>Academic &amp; Scientific Translation</h3>
+          <ul>
+            <li>Translation of academic manuscripts, research documents, and scholarly publications.</li>
+            <li>Familiarity with academic discourse and formal scholarly conventions.</li>
+            <li>Preservation of conceptual accuracy and discipline-specific terminology.</li>
+            <li>Academic proofreading, language editing, and scholarly text refinement.</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-num">04</span>
+          <h3>Translation Quality Assurance &amp; Editing</h3>
+          <ul>
+            <li>Bilingual proofreading and comparative review of source and target texts.</li>
+            <li>Correction of grammatical, lexical, syntactic, and semantic inconsistencies.</li>
+            <li>Terminology management and document-wide consistency checking.</li>
+            <li>Assessment of contextual accuracy, readability, and stylistic appropriateness.</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-num">05</span>
+          <h3>Linguistic &amp; Contextual Research</h3>
+          <ul>
+            <li>Terminology searches to identify accurate linguistic equivalents.</li>
+            <li>Analysis of contextual meaning, specialized vocabulary, and textual conventions.</li>
+            <li>Evaluating source materials to minimize ambiguity and translation errors.</li>
+            <li>Critical thinking applied to complex translation challenges.</li>
+          </ul>
+        </div>
+
+        <div class="bento-card bento-highlight">
+          <span class="bento-num">★</span>
+          <h3 data-i18n="core_title">Core Areas of Expertise</h3>
+          <div class="core-pills">
+            <span>Information Gathering &amp; Research</span>
+            <span>Professional Communication &amp; Public Speaking</span>
+            <span>Relationship &amp; Stakeholder Management</span>
+            <span>Linguistic Analysis &amp; Writing</span>
+            <span>Teaching &amp; Instructional Development</span>
+            <span>Analytical &amp; Problem-Solving Skills</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Skills & Attributes -->
+      <div class="skills-attributes-grid">
+        <div class="panel-box">
+          <h3 data-i18n="tech_title">Technical &amp; Computer Skills</h3>
+          <ul class="clean-list">
+            <li><strong>Microsoft Office:</strong> Proficient in Word, Excel, and PowerPoint for document preparation, data organization, editing, and presentations.</li>
+            <li><strong>Operating Systems:</strong> Familiar with Microsoft Windows environments (Windows 98, ME, 2000, XP, Vista, 7, 10, and 11).</li>
+            <li><strong>Document Processing:</strong> Preparing, formatting, editing, and reviewing professional and academic documents.</li>
+            <li><strong>Translation &amp; Language Services:</strong> EN–ID &amp; ID–EN translation, bilingual proofreading, terminology research, linguistic editing.</li>
+            <li><strong>Educational Technology:</strong> Digital tools and resources for English language teaching and learning.</li>
+          </ul>
+        </div>
+
+        <div class="panel-box">
+          <h3 data-i18n="attr_title">Personal &amp; Professional Attributes</h3>
+          <ul class="clean-list two-col-list">
+            <li>Strong sense of professional responsibility and commitment.</li>
+            <li>Excellent attention to detail and linguistic accuracy.</li>
+            <li>Adaptability in multidisciplinary and multicultural environments.</li>
+            <li>Effective interpersonal and cross-cultural communication.</li>
+            <li>Willingness to learn, develop, and embrace challenges.</li>
+            <li>Ability to work independently and collaboratively.</li>
+            <li>Commitment to confidentiality, professional ethics, and deadlines.</li>
+            <li>Strong organizational and time-management skills.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK ACTIVITIES & ADDITIONAL PHOTOS -->
+  <section class="section section-alt" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_gal_tag">04 / VISUAL DOCUMENTATION</span>
+        <h2 data-i18n="sec_gal_title">Work Activities as Translator &amp; Additional Photos</h2>
+        <p class="section-desc" data-i18n="sec_gal_desc">Click any visual card to open the full-screen lightbox view or jump directly to its corresponding Video Reel chapter.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Card 1: Page 12 -->
+        <div class="gallery-card" data-scene="1">
+          <div class="gallery-img-wrap">
+            <img src="./assets/work-bp2mi.jpg" alt="Peraturan BP2MI No. 1 Tahun 2019 Review" data-fallback-title="Work Photo 1 — Peraturan BP2MI (CV Page 12)" />
+            <span class="gal-badge">Legal Reference</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Statutory &amp; Regulatory Referencing</h3>
+            <p>Reviewing <em>Peraturan BP2MI No. 1 Tahun 2019</em> (Pasal 12 &amp; BAB IV Pasal 13 on documentation and archiving of cooperation agreements).</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/work-bp2mi.jpg" data-title="Statutory &amp; Regulatory Referencing (CV Page 12)" data-desc="Cross-referencing Indonesian statutory regulations (Peraturan BP2MI No. 1 Tahun 2019) to ensure precise legal terminology.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="1">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Page 13 -->
+        <div class="gallery-card" data-scene="3">
+          <div class="gallery-img-wrap">
+            <img src="./assets/work-thesis.jpg" alt="Academic Manuscript Review - Thesis by Publication" data-fallback-title="Work Photo 2 — Academic Thesis (CV Page 13)" />
+            <span class="gal-badge">Academic Editing</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Academic Research &amp; Manuscript Review</h3>
+            <p>Working on scholarly research documentation (<em>Thesis by Publication</em>) covering Generative AI in academic writing, SPSS validation, and qualitative findings.</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/work-thesis.jpg" data-title="Academic Research &amp; Manuscript Review (CV Page 13)" data-desc="Reviewing scholarly methodology, Likert-scale SPSS validation, and qualitative semi-structured interview data.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="3">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Page 14 -->
+        <div class="gallery-card" data-scene="2">
+          <div class="gallery-img-wrap">
+            <img src="./assets/work-annex-d.jpg" alt="Annex D Important Legal Document-Checking Note" data-fallback-title="Work Photo 3 — Annex D Legal Translation (CV Page 14)" />
+            <span class="gal-badge">Corporate &amp; Civil Law</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Annex D: Legal Document Checking</h3>
+            <p>Preparing English legal analysis referencing Government Regulation No. 24 of 1997, GR No. 18 of 2021, and Law No. 5 of 1960 (Basic Agrarian Law).</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/work-annex-d.jpg" data-title="Annex D: Important Legal Document-Checking Note (CV Page 14)" data-desc="Drafting and verifying English legal notes on Indonesian land registration regulations in a dynamic workspace.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="2">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Page 15 -->
+        <div class="gallery-card" data-scene="4">
+          <div class="gallery-img-wrap">
+            <img src="./assets/work-agrarian.jpg" alt="XI. Basic Agrarian Law Translation" data-fallback-title="Work Photo 4 — Basic Agrarian Law (CV Page 15)" />
+            <span class="gal-badge">Bilingual Legal</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Basic Agrarian Law Analysis</h3>
+            <p>Translating and structuring legal points on disputed property title chains and the relevance of Indonesian Law No. 5 of 1960.</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/work-agrarian.jpg" data-title="XI. Basic Agrarian Law — Law No. 5 of 1960 (CV Page 15)" data-desc="Structuring legal criteria (a–h) regarding Disputed Property and statutory basis under UUPA No. 5 of 1960.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="4">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Page 17 -->
+        <div class="gallery-card" data-scene="5">
+          <div class="gallery-img-wrap">
+            <img src="./assets/additional-1.jpg" alt="Mikael Ari Wibisono Additional Photo 1" data-fallback-title="Additional Photo 1 (CV Page 17)" />
+            <span class="gal-badge">Professional Portrait</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Professional Collaboration (Indoor)</h3>
+            <p>Formal collaborative engagement reflecting teamwork, stakeholder alignment, and professional presentation.</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/additional-1.jpg" data-title="Professional Collaboration (CV Page 17)" data-desc="Additional portfolio portrait from Curriculum Vitae.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="5">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Page 18 -->
+        <div class="gallery-card" data-scene="5">
+          <div class="gallery-img-wrap">
+            <img src="./assets/additional-2.jpg" alt="Mikael Ari Wibisono Additional Photo 2" data-fallback-title="Additional Photo 2 (CV Page 18)" />
+            <span class="gal-badge">Personal &amp; Team</span>
+          </div>
+          <div class="gallery-body">
+            <h3>Collegial &amp; Community Spirit</h3>
+            <p>Reflecting the core motto: “My friends and family are my strength, and I strive to be theirs.”</p>
+            <div class="gal-actions">
+              <button class="btn-mini btn-lightbox" data-img="./assets/additional-2.jpg" data-title="Collegial &amp; Community Spirit (CV Page 18)" data-desc="Additional portfolio photo reflecting supportive collegial and family values.">Zoom Image</button>
+              <button class="btn-mini btn-jump" data-scene-jump="5">Play in Video ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION TIMELINE -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_edu_tag">05 / ACADEMIC FOUNDATION</span>
+        <h2 data-i18n="sec_edu_title">Education History</h2>
+      </div>
+
+      <div class="edu-timeline">
+        <div class="edu-item edu-current">
+          <span class="edu-year">2025–Present</span>
+          <div class="edu-content">
+            <h3>Sanata Dharma University, Yogyakarta</h3>
+            <p>Master's Program in English Language Education</p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2012–2016</span>
+          <div class="edu-content">
+            <h3>Sanata Dharma University, Yogyakarta</h3>
+            <p>Bachelor's Degree in English Literature — Faculty of Letters <span class="gpa-pill">GPA: 3.01</span></p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2009–2012</span>
+          <div class="edu-content">
+            <h3>Pangudi Luhur Senior High School, Yogyakarta</h3>
+            <p>Social Sciences Program</p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2007–2008</span>
+          <div class="edu-content">
+            <h3>Maria Goretti Junior High School, Semarang</h3>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2006–2007</span>
+          <div class="edu-content">
+            <h3>Rajawali Junior High School, Makassar</h3>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2004–2006</span>
+          <div class="edu-content">
+            <h3>Hati Kudus Elementary School, Makassar</h3>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-year">2000–2004</span>
+          <div class="edu-content">
+            <h3>Melania Elementary School, Jakarta</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & REFERENCES -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_con_tag">06 / GET IN TOUCH</span>
+        <h2 data-i18n="sec_con_title">Contact &amp; Inquiries</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3 data-i18n="contact_sub">Available for Legal, Academic, and Institutional Translation &amp; Language Consulting</h3>
+          <p data-i18n="ref_note">Professional references are available upon request.</p>
+
+          <div class="contact-methods">
+            <div class="contact-item">
+              <span class="c-label">Email</span>
+              <div class="c-val-row">
+                <a href="mailto:mikaelariw@gmail.com">mikaelariw@gmail.com</a>
+                <button class="copy-btn" data-copy="mikaelariw@gmail.com">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="c-label">Mobile / WhatsApp</span>
+              <div class="c-val-row">
+                <a href="tel:+6287739894605">+62 877 398 94605</a>
+                <button class="copy-btn" data-copy="+6287739894605">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="c-label">Telephone</span>
+              <div class="c-val-row">
+                <a href="tel:+62274558325">+62 274 558325</a>
+                <button class="copy-btn" data-copy="+62274558325">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="c-label" data-i18n="lbl_location">Address</span>
+              <p class="c-address">Jl. Wulung No. 370/B, Condong Catur, Depok, Yogyakarta, Indonesia</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3 data-i18n="form_title">Send Direct Message</h3>
+          <label>
+            <span data-i18n="form_name">Your Name / Organization</span>
+            <input type="text" id="senderName" required placeholder="e.g., Legal Counsel / Academic Client" />
+          </label>
+          <label>
+            <span data-i18n="form_subject">Subject</span>
+            <input type="text" id="mailSubject" required placeholder="e.g., EN–ID Legal Translation Inquiry" />
+          </label>
+          <label>
+            <span data-i18n="form_message">Message</span>
+            <textarea id="mailBody" rows="4" required placeholder="Describe your document, timeline, or language project..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary full-width" data-i18n="form_submit">Compose Email via Mail Client</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mikael Ari Wibisono. Built for GitHub Pages.</p>
+      <a href="#video-showcase" class="back-top" data-i18n="back_top">Back to Video Showcase ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+      <img id="lightboxImg" src="" alt="Expanded Work Preview" />
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
